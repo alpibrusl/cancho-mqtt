@@ -2,8 +2,8 @@
 #
 # This is what a person writes and reviews. It is a ceiling, never the
 # authority: the authority is whatever `cancho authority` derives from src/.
-# scripts/manifest.py fails when a derived label is not allowed here, when
-# `bounded` is false, or when any foreign symbol appears. Widening the broker is
+# scripts/manifest.py fails when a derived label is not allowed here, when the
+# report is unbounded by anything but `unbounded_by`, or when any foreign symbol appears. Widening the broker is
 # an edit to this file: a reviewable diff.
 #
 # Labels are compared as the compiler spells them, argument included. The port
@@ -12,4 +12,7 @@
 # perimeter's business (cancho docs/net.md section 2).
 
 [mqtt]
+# `unbounded_by`: the labels the compiler says make the report unbounded, held exactly by scripts/manifest.py. The port is a run-time value, so the
+# program holds `net_in` unnarrowed, as it always did; since 0.1.1 the compiler says so (`"bounded": false`), and before it did not.
+unbounded_by = ["net_in(\"\")"]
 allow = ["args", "heap", "net_in(\"\")", "conn_accept", "conn_read", "conn_write", "poll", "clock", "io_write", "io_read", "err_write", "signals(\"INT,TERM\")", "signals_read"]

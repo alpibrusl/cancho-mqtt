@@ -12,7 +12,7 @@ For every [[bin]] in cancho.toml:
 3. pass 2: derive again with the new generated file and require the same
    report -- the fixed point. A string constant adds no label;
 4. require every derived label, spelled with its argument, to be in the bin's
-   `allow` list in ceiling.toml, `bounded` true and no foreign symbol, and no
+   `allow` list in ceiling.toml, unbounded by exactly its `unbounded_by` and no foreign symbol, and no
    label in FORBIDDEN whatever the ceiling says.
 
     python3 scripts/manifest.py            # regenerate, then check
@@ -117,8 +117,13 @@ def gate(name, report, ceilings):
     if ceiling is None:
         return ["%s: no ceiling in ceiling.toml" % name]
     allowed = set(ceiling.get("allow", []))
-    if not report.get("bounded", False):
-        problems.append("%s: bounded is false" % name)
+    # what the compiler says the report is unbounded by is held exactly (since compiler 0.1.1, as cancho-gateway's scripts/authority.py does):
+    # one label more fails, and so does a ceiling that still names a label the program has since narrowed
+    found = sorted(report.get("unbounded_by", []))
+    if found != sorted(ceiling.get("unbounded_by", [])):
+        problems.append("%s: the report is unbounded by %s, and the ceiling says %s" % (name, found, sorted(ceiling.get("unbounded_by", []))))
+    if report.get("bounded", False) != (not found):
+        problems.append("%s: bounded is %s with unbounded_by %s" % (name, report.get("bounded"), found))
     if report.get("foreign_symbols"):
         problems.append("%s: foreign symbols %s" % (name, report["foreign_symbols"]))
     for label in report["labels"]:
