@@ -133,4 +133,4 @@ jobs:
           gh release create latest dist/* \
             --target "$SHA" --prerelease \
             --title "latest (${SHA::7})" \
-            --notes "The binary the CI gate built and tested on commit $SHA: formatting, unit, conformance, interop and differential checks passed. Linux x86-64, dynamically linked, built on ubuntu-latest. mqtt.authority.json is the authority report it was compared with. Verify with sha256sum -c mqtt-linux-x86_64.sha256."
+            --notes "The binary the CI gate built and tested on commit $SHA: formatting, unit, conformance, interop and differential checks passed. Linux x86-64, dynamically linked, built on ubuntu-24.04. mqtt.authority.json is the authority report it was compared with. Verify with sha256sum -c mqtt-linux-x86_64.sha256."

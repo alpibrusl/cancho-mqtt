@@ -14,6 +14,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 MAX_LINES = 2000
 SUFFIXES = {".cho", ".py", ".md", ".toml", ".yml"}
 SKIP_DIRS = {".git", "build", "target"}
+# CI checks the compiler out into ./cancho: its files are not this repository's.
+COMPILER = "cancho"
 
 
 def length_problems():
@@ -22,6 +24,8 @@ def length_problems():
         if not path.is_file() or path.suffix not in SUFFIXES:
             continue
         if SKIP_DIRS & set(path.relative_to(ROOT).parts):
+            continue
+        if path.relative_to(ROOT).parts[0] == COMPILER:
             continue
         n = len(path.read_text().splitlines())
         if n > MAX_LINES:
