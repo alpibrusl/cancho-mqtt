@@ -47,7 +47,8 @@ class Surface(unittest.TestCase):
         doc = self.introspect()
         self.assertEqual(doc["tool"], "mqtt")
         self.assertEqual(doc["output"], "stream")
-        self.assertTrue(doc["authority"]["bounded"])
+        # the port is a run-time value, and since compiler 0.1.1 the report says so (ceiling.toml, `unbounded_by`)
+        self.assertEqual(doc["authority"]["unbounded_by"], ['net_in("")'])
         self.assertEqual(doc["authority"]["foreign_symbols"], [])
         names = {l["name"] for l in doc["authority"]["labels"]}
         for forbidden in ("ffi", "net_out", "file_read", "file_write", "fs_read", "fs_write", "dir_read"):
